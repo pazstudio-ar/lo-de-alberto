@@ -136,10 +136,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .btn.wa{background:#25D366}
 .btn svg{width:22px;height:22px}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
-.p-foto{border-radius:14px;overflow:hidden;background:var(--crema);aspect-ratio:1;margin-bottom:16px}
+.p-top{display:grid;grid-template-columns:42% minmax(0,1fr);gap:16px;align-items:start;margin-bottom:6px}
+.p-foto{border-radius:14px;overflow:hidden;background:var(--crema);aspect-ratio:1}
 .p-foto img{width:100%;height:100%;object-fit:cover}
 .p-cat{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--gris);text-transform:uppercase}
-.p-precio{font-size:2rem;font-weight:800;margin:4px 0 14px}
+.p-precio{font-size:1.8rem;font-weight:800;margin:6px 0 14px;line-height:1.15}
+.p-precio small{display:block}
 .p-precio small{font-size:.9rem;font-weight:600;color:var(--gris)}
 .escalas{display:grid;gap:8px}
 .escala{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--borde);border-radius:12px}
@@ -166,7 +168,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .form label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 6px}
 .form input{width:100%;padding:12px 14px;border:1px solid var(--borde);border-radius:10px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nota-muestra{position:fixed;left:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 14px;font-size:.82rem;color:var(--gris);box-shadow:0 10px 30px -10px rgba(0,0,0,.25);max-width:280px}
+.nota-muestra{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-start;z-index:30;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 14px;font-size:.82rem;color:var(--gris);box-shadow:0 10px 30px -10px rgba(0,0,0,.25);max-width:280px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -243,15 +245,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <span><a href="https://wa.me/5491125912567?text=Hola!%20Quiero%20usar%20el%20bot%C3%B3n%20de%20arrepentimiento%20para%20mi%20compra." target="_blank" rel="noopener">Botón de arrepentimiento</a></span>
 </div></footer>
 
-<div class="nota-muestra">Muestra hecha por Paz Studio. Los precios mayoristas son de ejemplo.</div>
+<div class="nota-muestra" id="nota"><span>Muestra hecha por Paz Studio. Los precios mayoristas son de ejemplo.</span><button type="button" onclick="this.parentNode.remove()" aria-label="Cerrar aviso" style="border:0;background:none;font-size:1.2rem;line-height:1;cursor:pointer;color:inherit">×</button></div>
 
 <div class="velo" id="velo"></div>
 <aside class="panel" id="panel-prod" aria-label="Producto" aria-hidden="true">
   <div class="panel-cab"><h3 id="pp-nombre"></h3><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
   <div class="panel-cuerpo">
-    <div class="p-foto"><img id="pp-foto" alt=""></div>
-    <div class="p-cat" id="pp-cat"></div>
-    <div class="p-precio" id="pp-precio"></div>
+    <div class="p-top"><div class="p-foto"><img id="pp-foto" alt=""></div><div><div class="p-cat" id="pp-cat"></div><div class="p-precio" id="pp-precio"></div></div></div>
     <p style="margin:0 0 8px;font-weight:700">Precio según cantidad</p>
     <div class="escalas" id="pp-escalas"></div>
     <div class="cant"><b>Cantidad</b><div class="stepper"><button type="button" id="pp-menos" aria-label="Restar">−</button><input id="pp-cant" type="number" min="1" value="1" aria-label="Cantidad"><button type="button" id="pp-mas" aria-label="Sumar">+</button></div></div>
