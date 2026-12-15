@@ -59,7 +59,8 @@ h1,h2,h3{margin:0;line-height:1.1}
 .buscar{position:relative;flex:0 1 380px}
 .buscar input{width:100%;padding:13px 16px 13px 44px;border:1px solid var(--borde);border-radius:12px;background:#fff}
 .buscar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--gris)}
-.tienda-grid{display:grid;gap:28px}
+.tienda-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.cats,.cats ul{min-width:0}
 @media(min-width:960px){.tienda-grid{grid-template-columns:230px minmax(0,1fr);align-items:start}}
 .cats{position:sticky;top:100px}
 .cats small{display:block;font-weight:800;font-size:.75rem;letter-spacing:.12em;color:var(--gris);margin-bottom:10px}
